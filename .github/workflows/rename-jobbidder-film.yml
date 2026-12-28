@@ -1,0 +1,17 @@
+name: Rename JobBidder film
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename film file
+        run: |
+          git config user.name "dganthonyjr1"
+          git config user.email "dganthonyjr1@users.noreply.github.com"
+          git mv jobbidder-investor-film-v2-site.mp4 jobbidder-investor-film.mp4
+          git commit -m "Rename jobbidder-investor-film-v2-site.mp4 to jobbidder-investor-film.mp4"
+          git push
