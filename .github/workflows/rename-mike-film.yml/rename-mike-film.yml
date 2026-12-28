@@ -1,0 +1,20 @@
+name: Rename Mike film
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename film file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv -f mike-video-v5-site.mp4 mike-video.mp4
+          git commit -m "Replace mike-video.mp4 with clean-audio version"
+          git push
