@@ -1,0 +1,20 @@
+name: Rename Rap Snacks video
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename video file
+        run: |
+          git mv SIA-RapSnacks-Results-Video.mp4 rap-snacks-results-video.mp4
+          git config user.name "dganthonyjr1"
+          git config user.email "dganthonyjr1@users.noreply.github.com"
+          git commit -m "Rename SIA-RapSnacks-Results-Video.mp4 to rap-snacks-results-video.mp4"
+          git push
